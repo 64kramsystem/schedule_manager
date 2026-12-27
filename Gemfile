@@ -1,6 +1,7 @@
 source 'https://rubygems.org'
 
 gem 'abbrev'
+gem 'base64'
 gem 'reline'
 gem 'simple_scripting', '~> 0.14.1'
 
