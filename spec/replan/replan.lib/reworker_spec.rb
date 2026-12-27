@@ -173,6 +173,20 @@ describe Reworker do
       expect { subject.execute(content) }.to raise_error('Work entries can\'t follow each other! (previous: "- 15:20. work")')
     end
 
+    it "should raise an error if a work entry has neither a start time nor an interval" do
+      content = <<~TEXT
+            MON 07/JUN/2021
+        * 10:00. blah
+        - work
+          * 11:30. blah
+            - blah
+        - 13:00. blah
+
+      TEXT
+
+      expect { subject.execute(content) }.to raise_error('Work entry has no start time! (entry: "- work")')
+    end
+
     it "should raise an error if the subsequent (relevant) entry has no time" do
       content = <<~TEXT
             MON 07/JUN/2021
