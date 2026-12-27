@@ -147,6 +147,8 @@ class Reworker
             interval:      interval
           )
         else
+          raise "Work entry has no start time! (entry: #{line.strip.inspect})" if start_time.nil?
+
           current_work_entry = WorkEntry.from(
             original_line: line.strip,
             indentation:   indentation,
