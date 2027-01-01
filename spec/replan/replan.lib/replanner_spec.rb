@@ -965,6 +965,54 @@ describe Replanner do
     expect { subject.execute(test_content) }.to raise_error(RuntimeError, error_message)
   end
 
+  context 'annual recurrence' do
+    %w[sep/30 30/sep].each do |date|
+      it "keeps #{date} in the noon block across a leap year" do
+        test_content = <<~TXT
+            SAT 30/SEP/2023
+        - anniversary (replan N #{date})
+        TXT
+
+        expected = <<~TXT
+            SAT 30/SEP/2023
+        - anniversary
+
+            MON 30/SEP/2024
+        -----
+        - anniversary (replan N #{date})
+        -----
+        -----
+        -----
+
+        TXT
+
+        assert_replan(test_content, expected, exact: true)
+      end
+    end
+
+    [
+      ['sep/30', 'THU 30/SEP/2021'],
+      ['5/jan', 'WED 05/JAN/2022'],
+    ].each do |date, destination|
+      it "schedules the next valid #{date} after the source date" do
+        entry = "- foo (replan #{date})"
+        assert_replan("    MON 20/SEP/2021\n#{entry}\n", "    #{destination}\n#{entry}\n")
+      end
+    end
+
+    it 'keeps the annual date after a next-occurrence override' do
+      assert_replan("    MON 20/SEP/2021\n- foo (replan sep/30 on 31/dec)\n",
+        "    FRI 31/DEC/2021\n- foo (replan sep/30)\n")
+    end
+
+    %w[feb/29 29/feb jun/31].each do |date|
+      it "rejects #{date} even in a leap year" do
+        expect { subject.execute("    MON 01/JAN/2024\n- foo (replan #{date})\n\n") }
+          .to raise_error(Date::Error)
+      end
+    end
+  end
+
   context "Month-relative" do
     context "without number specifier" do
       # The idea behind logic is that if a monthly event happened during a given month, and its reference

@@ -483,6 +483,9 @@ class Replanner
     if replan_data.interval.nil? && replan_data.skip.nil? && replan_data.next.nil?
       raise "No period found (required by the options): #{line}"
     end
+    if %w[feb/29 29/feb].include?(replan_data.interval)
+      raise Date::Error, "February 29 cannot recur annually: #{line}"
+    end
 
     replan_data
   end
@@ -566,12 +569,10 @@ class Replanner
 
         displacement
       when %r|^\w{3}/\d{1,2}$|, %r|^\d{1,2}/\w{3}$|
-        # The current year is always assigned.
-        #
         format = replan_value.match?(/^\d/) ? "%d/%b" : "%b/%d"
-        next_date = Date.strptime(replan_value, format)
-
-        next_date >>= 12 if next_date < current_date
+        earliest = replan_data.next ? current_date : current_date.next_day
+        next_date = Date.strptime("#{replan_value}/#{earliest.year}", "#{format}/%Y")
+        next_date >>= 12 if next_date < earliest
 
         next_date - current_date
       else

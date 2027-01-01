@@ -12,7 +12,7 @@ require 'racc/parser.rb'
 
 class ReplanParser < Racc::Parser
 
-module_eval(<<'...end parser.y/module_eval...', 'parser.y', 89)
+module_eval(<<'...end parser.y/module_eval...', 'parser.y', 91)
   attr_accessor :v_f, :v_f_time, :v_s, :v_ul, :v_uu, :v_o, :v_carry,
     :v_time_block, :v_interval, :v_next_prefix, :v_next, :v_carry_parent
 
@@ -57,51 +57,53 @@ racc_action_table = [
     12,    13,    14,    18,     2,    19,    20,    21,    22,    12,
     13,    14,    18,     3,    19,    20,    21,    22,    12,    13,
     14,    18,     4,    19,    20,    21,    12,    13,    14,    18,
-    51,    19,    20,    21,    40,     5,    52,    34,    42,    43,
-    26,    27,    28,    29,    30,    23,    12,    13,    14,    42,
-    43,    42,    43,    38,    44,    45,    46,    47,    50 ]
+    41,    19,    20,    21,     5,    43,    44,    26,    27,    28,
+    29,    30,    31,    23,    12,    13,    14,    43,    44,    43,
+    44,    43,    44,    54,    55,    35,    39,    45,    46,    47,
+    48,    49,    53 ]
 
 racc_action_check = [
      4,     4,     4,     4,     0,     4,     4,     4,     4,    10,
     10,    10,    10,     1,    10,    10,    10,    10,    16,    16,
-    16,    16,     2,    16,    16,    16,    33,    33,    33,    33,
-    47,    33,    33,    33,    23,     3,    47,    15,    23,    23,
-     8,     8,     8,     8,     8,     7,     7,     7,     7,    44,
-    44,    45,    45,    18,    26,    27,    42,    43,    46 ]
+    16,    16,     2,    16,    16,    16,    34,    34,    34,    34,
+    23,    34,    34,    34,     3,    23,    23,     8,     8,     8,
+     8,     8,     8,     7,     7,     7,     7,    45,    45,    46,
+    46,    47,    47,    49,    49,    15,    18,    26,    27,    28,
+    43,    44,    48 ]
 
 racc_action_pointer = [
-     2,    13,    19,    35,    -4,   nil,   nil,    42,    27,   nil,
-     5,   nil,   nil,   nil,   nil,    34,    14,   nil,    45,   nil,
-   nil,   nil,   nil,    20,   nil,   nil,    51,    52,   nil,   nil,
-   nil,   nil,   nil,    22,   nil,   nil,   nil,   nil,   nil,   nil,
-   nil,   nil,    53,    54,    31,    33,    45,    16,   nil,   nil,
-   nil,   nil,   nil ]
+     2,    13,    19,    34,    -4,   nil,   nil,    40,    24,   nil,
+     5,   nil,   nil,   nil,   nil,    52,    14,   nil,    48,   nil,
+   nil,   nil,   nil,    16,   nil,   nil,    54,    55,    56,   nil,
+   nil,   nil,   nil,   nil,    22,   nil,   nil,   nil,   nil,   nil,
+   nil,   nil,   nil,    57,    58,    28,    30,    32,    49,    39,
+   nil,   nil,   nil,   nil,   nil,   nil ]
 
 racc_action_default = [
-   -39,   -39,   -39,   -39,   -12,    53,    -1,   -39,   -39,    -4,
-   -14,    -7,    -9,   -10,   -11,   -39,   -15,   -17,   -21,   -23,
-   -24,   -25,   -26,   -39,    -6,    -3,   -27,   -29,   -31,   -32,
-   -33,    -5,    -8,   -16,   -13,   -18,   -19,   -20,   -22,    -2,
-   -34,   -35,   -39,   -39,   -39,   -39,   -39,   -39,   -28,   -30,
-   -36,   -37,   -38 ]
+   -41,   -41,   -41,   -41,   -12,    56,    -1,   -41,   -41,    -4,
+   -14,    -7,    -9,   -10,   -11,   -41,   -15,   -17,   -21,   -23,
+   -24,   -25,   -26,   -41,    -6,    -3,   -27,   -29,   -31,   -33,
+   -34,   -35,    -5,    -8,   -16,   -13,   -18,   -19,   -20,   -22,
+    -2,   -36,   -37,   -41,   -41,   -41,   -41,   -41,   -41,   -41,
+   -28,   -30,   -32,   -38,   -39,   -40 ]
 
 racc_goto_table = [
-    41,    36,     9,    11,    16,     1,    24,     6,    31,    32,
-    33,     7,    39,     8,    25,    10,    15,   nil,    36,   nil,
-   nil,    48,    49 ]
+    42,    37,     9,    11,    16,     1,    24,     6,    32,    33,
+    34,     7,    40,     8,    25,    10,    15,   nil,   nil,    37,
+   nil,   nil,    50,    51,    52 ]
 
 racc_goto_check = [
     14,    12,     7,     9,    11,     1,     9,     2,     7,     9,
-    11,     3,     4,     5,     6,     8,    10,   nil,    12,   nil,
-   nil,    14,    14 ]
+    11,     3,     4,     5,     6,     8,    10,   nil,   nil,    12,
+   nil,   nil,    14,    14,    14 ]
 
 racc_goto_pointer = [
    nil,     5,     3,     7,   -11,     9,     6,    -2,    11,    -1,
     12,     0,   -15,   nil,   -23 ]
 
 racc_goto_default = [
-   nil,   nil,   nil,   nil,   nil,   nil,   nil,   nil,   nil,    37,
-   nil,   nil,    17,    35,   nil ]
+   nil,   nil,   nil,   nil,   nil,   nil,   nil,   nil,   nil,    38,
+   nil,   nil,    17,    36,   nil ]
 
 racc_reduce_table = [
   0, 0, :racc_error,
@@ -136,17 +138,19 @@ racc_reduce_table = [
   1, 27, :_reduce_29,
   3, 27, :_reduce_30,
   1, 27, :_reduce_31,
-  1, 27, :_reduce_32,
+  3, 27, :_reduce_32,
   1, 27, :_reduce_33,
-  1, 25, :_reduce_34,
+  1, 27, :_reduce_34,
+  1, 27, :_reduce_35,
+  1, 25, :_reduce_36,
   1, 25, :_reduce_none,
-  3, 35, :_reduce_36,
-  3, 35, :_reduce_37,
-  3, 35, :_reduce_38 ]
+  3, 35, :_reduce_38,
+  3, 35, :_reduce_39,
+  3, 35, :_reduce_40 ]
 
-racc_reduce_n = 39
+racc_reduce_n = 41
 
-racc_shift_n = 53
+racc_shift_n = 56
 
 racc_token_table = {
   false => 0,
@@ -164,12 +168,12 @@ racc_token_table = {
   :ONCE => 12,
   :INTERVAL => 13,
   :DAY => 14,
-  :LAST_DAY => 15,
-  :LAST_DAYNUM => 16,
-  :FIRST_DAY => 17,
-  :IN => 18,
-  :ON => 19,
-  :MONTH_DAY => 20 }
+  :MONTH_DAY => 15,
+  :LAST_DAY => 16,
+  :LAST_DAYNUM => 17,
+  :FIRST_DAY => 18,
+  :IN => 19,
+  :ON => 20 }
 
 racc_nt_base = 21
 
@@ -208,12 +212,12 @@ Racc_token_to_s_table = [
   "ONCE",
   "INTERVAL",
   "DAY",
+  "MONTH_DAY",
   "LAST_DAY",
   "LAST_DAYNUM",
   "FIRST_DAY",
   "IN",
   "ON",
-  "MONTH_DAY",
   "$start",
   "expression",
   "definition",
@@ -383,31 +387,45 @@ module_eval(<<'.,.,', 'parser.y', 67)
   end
 .,.,
 
-module_eval(<<'.,.,', 'parser.y', 71)
+module_eval(<<'.,.,', 'parser.y', 68)
   def _reduce_34(val, _values, result)
+     self.v_interval = val.fetch(0)
+    result
+  end
+.,.,
+
+module_eval(<<'.,.,', 'parser.y', 69)
+  def _reduce_35(val, _values, result)
+     self.v_interval = val.fetch(0)
+    result
+  end
+.,.,
+
+module_eval(<<'.,.,', 'parser.y', 73)
+  def _reduce_36(val, _values, result)
      self.v_next = val.fetch(0)
     result
   end
 .,.,
 
-# reduce 35 omitted
-
-module_eval(<<'.,.,', 'parser.y', 76)
-  def _reduce_36(val, _values, result)
-     self.v_next_prefix = val.fetch(0); self.v_next = val.fetch(2)
-    result
-  end
-.,.,
-
-module_eval(<<'.,.,', 'parser.y', 77)
-  def _reduce_37(val, _values, result)
-     self.v_next_prefix = val.fetch(0); self.v_next = val.fetch(2)
-    result
-  end
-.,.,
+# reduce 37 omitted
 
 module_eval(<<'.,.,', 'parser.y', 78)
   def _reduce_38(val, _values, result)
+     self.v_next_prefix = val.fetch(0); self.v_next = val.fetch(2)
+    result
+  end
+.,.,
+
+module_eval(<<'.,.,', 'parser.y', 79)
+  def _reduce_39(val, _values, result)
+     self.v_next_prefix = val.fetch(0); self.v_next = val.fetch(2)
+    result
+  end
+.,.,
+
+module_eval(<<'.,.,', 'parser.y', 80)
+  def _reduce_40(val, _values, result)
      self.v_next_prefix = val.fetch(0); self.v_next = val.fetch(2)
     result
   end
