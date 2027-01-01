@@ -1,9 +1,9 @@
 require 'date'
 
 class ArchiveReader
-  def initialize(archive_filename, current_year: Date.today.year)
+  def initialize(archive_filename, today: Date.today)
     @archive_filename = archive_filename
-    @current_year = current_year
+    @today = today
   end
 
   # The unsuffixed archive contains the current year's entries. Completed years are moved to files
@@ -25,14 +25,16 @@ class ArchiveReader
   end
 
   def export_filenames(export_start)
-    return [] if export_start.year > @current_year
+    return [] if export_start.year > @today.year
 
-    previous_year_filenames = (export_start.year...@current_year).map do |year|
+    previous_year_filenames = (export_start.year...@today.year).filter_map do |year|
       filename = filename_for_year(year)
+      next filename if File.exist?(filename)
 
-      raise "Archive file not found: #{filename}" if !File.exist?(filename)
+      # On January 1, the previous year's entries may still be in the unsuffixed archive.
+      next if @today.yday == 1 && year == @today.year - 1
 
-      filename
+      raise "Archive file not found: #{filename}"
     end
 
     raise "Archive file not found: #{@archive_filename}" if !File.exist?(@archive_filename)

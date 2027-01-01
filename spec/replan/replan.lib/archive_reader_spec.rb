@@ -13,7 +13,8 @@ describe ArchiveReader do
   end
 
   let(:archive_filename) { File.join(@temporary_directory, 'todamns.txt') }
-  let(:subject) { described_class.new(archive_filename, current_year: 2026) }
+  let(:today) { Date.new(2026, 1, 2) }
+  let(:subject) { described_class.new(archive_filename, today:) }
 
   def write_archive(filename, content)
     IO.write(File.join(@temporary_directory, filename), content)
@@ -60,6 +61,31 @@ describe ArchiveReader do
 
   it "does not require an archive when the export starts in a future year" do
     expect(subject.read(export_start: Date.new(2027, 1, 1))).to eq([])
+  end
+
+  context "on January 1" do
+    let(:today) { Date.new(2026, 1, 1) }
+
+    it "reads the previous year from the unsuffixed archive before it is renamed" do
+      write_archive('todamns.txt', '2025 archive')
+
+      expect(subject.read(export_start: Date.new(2025, 12, 31))).to eq(['2025 archive'])
+    end
+
+    it "reads the previous year's archive if it has already been renamed" do
+      write_archive('todamns-2025.txt', '2025 archive')
+      write_archive('todamns.txt', 'current archive')
+
+      expect(subject.read(export_start: Date.new(2025, 12, 31))).to eq(['2025 archive', 'current archive'])
+    end
+
+    it "still requires older yearly archives" do
+      write_archive('todamns.txt', '2025 archive')
+
+      expect {
+        subject.read(export_start: Date.new(2024, 12, 31))
+      }.to raise_error("Archive file not found: #{@temporary_directory}/todamns-2024.txt")
+    end
   end
 
   it "raises when the archive for the requested year is missing" do
